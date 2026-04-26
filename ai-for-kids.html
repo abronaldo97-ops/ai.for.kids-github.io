@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Academy — Learn AI & Machine Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f14;
+    --ink2: #3a3a4a;
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --accent1: #5b3ff8;
+    --accent2: #ff4f7b;
+    --accent3: #00c6a0;
+    --accent4: #ffb830;
+    --accent5: #3bbfff;
+    --border: rgba(15,15,20,0.1);
+    --radius: 16px;
+    --radius-lg: 24px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--accent1); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--ink2); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent1); }
+  .nav-cta {
+    background: var(--accent1); color: #fff; border: none; border-radius: 100px;
+    padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 2rem 80px;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, #eeeaff 0%, #fff0f5 50%, #e8fff9 100%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-orb.o1 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(91,63,248,0.18), transparent 70%); top: -60px; right: -80px; }
+  .hero-orb.o2 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(255,79,123,0.15), transparent 70%); bottom: 40px; left: -60px; animation-delay: -2s; }
+  .hero-orb.o3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(0,198,160,0.2), transparent 70%); top: 40%; right: 20%; animation-delay: -4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(91,63,248,0.1); border: 1px solid rgba(91,63,248,0.25);
+    border-radius: 100px; padding: 0.3rem 1rem;
+    font-size: 0.8rem; font-weight: 600; color: var(--accent1);
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent1); }
+  .hero h1 .hi { color: var(--accent2); }
+
+  .hero p { font-size: 1.05rem; color: var(--ink2); max-width: 440px; margin-bottom: 2rem; }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent1); color: #fff; border: none; border-radius: 100px;
+    padding: 0.85rem 2rem; font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: transform 0.2s, opacity 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--border);
+    border-radius: 100px; padding: 0.85rem 2rem; font-size: 1rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .stat { }
+  .stat .num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--ink); }
+  .stat .lbl { font-size: 0.8rem; color: var(--ink2); }
+
+  /* BRAIN VISUAL */
+  .hero-visual { display: flex; align-items: center; justify-content: center; }
+  .brain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%; max-width: 380px;
+    box-shadow: 0 20px 60px rgba(91,63,248,0.1);
+    position: relative;
+  }
+  .brain-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 1rem; color: var(--ink); }
+  .neural-svg { width: 100%; height: 220px; }
+  .floating-tag {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    animation: float 5s ease-in-out infinite;
+  }
+  .ft1 { top: -14px; right: 20px; color: var(--accent1); animation-delay: 0s; }
+  .ft2 { bottom: 20px; left: -20px; color: var(--accent2); animation-delay: -1.5s; }
+  .ft3 { top: 40%; right: -24px; color: var(--accent3); animation-delay: -3s; }
+
+  /* SECTION SHARED */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent1); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem); letter-spacing: -1px; line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: var(--ink2); max-width: 540px; }
+
+  /* TOPICS */
+  .topics { background: var(--surface); }
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .topic-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    background: var(--bg);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: transparent; }
+  .topic-card::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg); opacity: 0; transition: opacity 0.25s; }
+  .topic-card:hover::before { opacity: 1; }
+  .tc1::before { background: linear-gradient(135deg, rgba(91,63,248,0.06), transparent); }
+  .tc2::before { background: linear-gradient(135deg, rgba(255,79,123,0.06), transparent); }
+  .tc3::before { background: linear-gradient(135deg, rgba(0,198,160,0.06), transparent); }
+  .tc4::before { background: linear-gradient(135deg, rgba(255,184,48,0.06), transparent); }
+  .tc5::before { background: linear-gradient(135deg, rgba(59,191,255,0.06), transparent); }
+  .tc6::before { background: linear-gradient(135deg, rgba(91,63,248,0.06), transparent); }
+
+  .topic-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .ti1 { background: rgba(91,63,248,0.12); }
+  .ti2 { background: rgba(255,79,123,0.12); }
+  .ti3 { background: rgba(0,198,160,0.12); }
+  .ti4 { background: rgba(255,184,48,0.12); }
+  .ti5 { background: rgba(59,191,255,0.12); }
+  .ti6 { background: rgba(91,63,248,0.12); }
+
+  .topic-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; position: relative; z-index: 1; }
+  .topic-card p { font-size: 0.88rem; color: var(--ink2); position: relative; z-index: 1; }
+  .topic-level { display: inline-block; margin-top: 0.75rem; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 100px; position: relative; z-index: 1; }
+  .lv1 { background: rgba(0,198,160,0.15); color: #007a63; }
+  .lv2 { background: rgba(255,184,48,0.15); color: #8a6000; }
+  .lv3 { background: rgba(255,79,123,0.15); color: #c01a47; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--bg); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-top: 3rem; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent4));
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: #fff;
+    background: var(--accent1);
+    border: 4px solid var(--bg);
+  }
+  .s2 .step-num { background: var(--accent2); }
+  .s3 .step-num { background: var(--accent3); }
+  .s4 .step-num { background: var(--accent4); color: var(--ink); }
+  .step h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .step p { font-size: 0.85rem; color: var(--ink2); }
+
+  /* INTERACTIVE QUIZ */
+  .quiz-section { background: var(--surface); }
+  .quiz-box {
+    background: linear-gradient(135deg, #1a0a4a 0%, #2d1060 100%);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    color: #fff;
+    max-width: 700px;
+    margin: 3rem auto 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-box::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,79,123,0.25), transparent 70%);
+  }
+  .quiz-q { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.4; position: relative; z-index: 1; }
+  .quiz-options { display: grid; gap: 0.75rem; position: relative; z-index: 1; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 0.9rem 1.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .quiz-opt:hover { background: rgba(255,255,255,0.14); transform: translateX(4px); }
+  .quiz-opt.correct { background: rgba(0,198,160,0.25); border-color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(255,79,123,0.2); border-color: var(--accent2); }
+  .opt-letter { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .quiz-feedback { margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 12px; font-size: 0.9rem; position: relative; z-index: 1; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(0,198,160,0.2); border: 1px solid rgba(0,198,160,0.4); }
+  .quiz-feedback.bad { background: rgba(255,79,123,0.15); border: 1px solid rgba(255,79,123,0.3); }
+  .quiz-next { margin-top: 1.25rem; background: var(--accent1); color: #fff; border: none; border-radius: 100px; padding: 0.75rem 1.75rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; display: none; transition: opacity 0.2s; position: relative; z-index: 1; }
+  .quiz-next.show { display: inline-block; }
+  .quiz-next:hover { opacity: 0.85; }
+  .quiz-progress { display: flex; gap: 6px; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .qp-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+  .qp-dot.done { background: var(--accent3); }
+  .qp-dot.active { background: var(--accent2); }
+
+  /* GLOSSARY */
+  .glossary { background: var(--bg); }
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .gloss-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .gloss-word { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--accent1); margin-bottom: 0.3rem; }
+  .gloss-def { font-size: 0.88rem; color: var(--ink2); }
+
+  /* AI DEMO */
+  .demo-section { background: var(--surface); }
+  .demo-box {
+    max-width: 680px; margin: 2.5rem auto 0;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .demo-header { background: #1a0a4a; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .demo-header span { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: #fff; }
+  .demo-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dd1 { background: #ff5f57; } .dd2 { background: #febc2e; } .dd3 { background: #28c840; }
+  .demo-body { padding: 1.5rem; background: #f9f8ff; }
+  .demo-msg { display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start; }
+  .demo-avatar { width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+  .av-ai { background: var(--accent1); color: #fff; }
+  .av-user { background: rgba(255,79,123,0.15); color: var(--accent2); }
+  .demo-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem; font-size: 0.88rem; line-height: 1.55; max-width: 440px; }
+  .demo-bubble.user-bubble { background: linear-gradient(135deg, rgba(91,63,248,0.08), rgba(255,79,123,0.06)); }
+  .demo-input-row { display: flex; gap: 8px; margin-top: 0.75rem; }
+  .demo-input { flex: 1; border: 1px solid var(--border); border-radius: 100px; padding: 0.6rem 1rem; font-size: 0.88rem; font-family: 'DM Sans', sans-serif; outline: none; background: var(--surface); }
+  .demo-input:focus { border-color: var(--accent1); }
+  .demo-send { background: var(--accent1); color: #fff; border: none; border-radius: 100px; padding: 0.6rem 1.25rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; }
+  .demo-send:hover { opacity: 0.85; }
+  .typing { display: none; gap: 4px; align-items: center; padding: 0.5rem 0; }
+  .typing.show { display: flex; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); animation: typebounce 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typebounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+  /* VIDEO CARDS */
+  .learn-section { background: var(--bg); }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; }
+  .video-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .video-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; }
+  .vt1 { background: linear-gradient(135deg, #ede8ff, #d4c8ff); }
+  .vt2 { background: linear-gradient(135deg, #fde8f0, #ffc8d8); }
+  .vt3 { background: linear-gradient(135deg, #e0fff6, #b3ffe6); }
+  .play-btn { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .play-icon { width: 0; height: 0; border-style: solid; border-width: 9px 0 9px 16px; border-color: transparent transparent transparent var(--accent1); margin-left: 3px; }
+  .video-info { padding: 1.25rem; }
+  .video-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent1); margin-bottom: 0.4rem; }
+  .video-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .video-meta { font-size: 0.8rem; color: var(--ink2); }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, #1a0a4a, #2d1060);
+    color: #fff; text-align: center; padding: 6rem 2rem;
+  }
+  .cta-section .section-tag { color: rgba(255,255,255,0.6); }
+  .cta-section .section-title { color: #fff; margin: 0 auto 1rem; }
+  .cta-section p { color: rgba(255,255,255,0.7); font-size: 1rem; max-width: 500px; margin: 0 auto 2.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .steps::before { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AI<span>Academy</span></div>
+  <ul class="nav-links">
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#demo">Try AI</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">Start Learning</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Free & Fun for Everyone</div>
+      <h1>Learn <em>AI</em> &amp;<br><span class="hi">Machine Learning</span><br>Your Way</h1>
+      <p>Demystify artificial intelligence with bite-sized lessons, fun quizzes, and hands-on experiments — no experience needed.</p>
+      <div class="hero-actions">
+        <a href="#topics" class="btn-primary">Explore Topics</a>
+        <a href="#quiz" class="btn-outline">Take a Quiz</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">12+</div><div class="lbl">Topics</div></div>
+        <div class="stat"><div class="num">50+</div><div class="lbl">Quiz Questions</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Free</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="brain-card">
+        <div class="floating-tag ft1">Neural Network</div>
+        <div class="floating-tag ft2">Deep Learning</div>
+        <div class="floating-tag ft3">AI Model</div>
+        <div class="brain-card-title">How an AI "thinks"</div>
+        <svg class="neural-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connections -->
+          <g stroke="#e0d8ff" stroke-width="1.2">
+            <!-- Input to hidden -->
+            <line x1="55" y1="44" x2="160" y2="44"/>
+            <line x1="55" y1="44" x2="160" y2="110"/>
+            <line x1="55" y1="44" x2="160" y2="176"/>
+            <line x1="55" y1="110" x2="160" y2="44"/>
+            <line x1="55" y1="110" x2="160" y2="110"/>
+            <line x1="55" y1="110" x2="160" y2="176"/>
+            <line x1="55" y1="176" x2="160" y2="44"/>
+            <line x1="55" y1="176" x2="160" y2="110"/>
+            <line x1="55" y1="176" x2="160" y2="176"/>
+            <!-- Hidden to output -->
+            <line x1="160" y1="44" x2="265" y2="77"/>
+            <line x1="160" y1="44" x2="265" y2="143"/>
+            <line x1="160" y1="110" x2="265" y2="77"/>
+            <line x1="160" y1="110" x2="265" y2="143"/>
+            <line x1="160" y1="176" x2="265" y2="77"/>
+            <line x1="160" y1="176" x2="265" y2="143"/>
+          </g>
+          <!-- Active connections (highlight) -->
+          <g stroke="#5b3ff8" stroke-width="2" opacity="0.7">
+            <line x1="55" y1="110" x2="160" y2="44">
+              <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/>
+            </line>
+            <line x1="160" y1="44" x2="265" y2="77">
+              <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+            </line>
+          </g>
+          <!-- Input nodes -->
+          <g fill="#5b3ff8">
+            <circle cx="55" cy="44" r="14"/>
+            <circle cx="55" cy="110" r="14"/>
+            <circle cx="55" cy="176" r="14"/>
+          </g>
+          <!-- Hidden nodes -->
+          <g fill="#ff4f7b">
+            <circle cx="160" cy="44" r="14"/>
+            <circle cx="160" cy="110" r="14"/>
+            <circle cx="160" cy="176" r="14"/>
+          </g>
+          <!-- Output nodes -->
+          <g fill="#00c6a0">
+            <circle cx="265" cy="77" r="14"/>
+            <circle cx="265" cy="143" r="14"/>
+          </g>
+          <!-- Labels -->
+          <g fill="#8b7aaa" font-family="DM Sans, sans-serif" font-size="10" text-anchor="middle">
+            <text x="55" y="205">Input</text>
+            <text x="160" y="205">Hidden</text>
+            <text x="265" y="205">Output</text>
+          </g>
+          <!-- Pulse dot -->
+          <circle cx="55" cy="110" r="6" fill="#fff" opacity="0.9">
+            <animate attributeName="cx" values="55;160;265" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>
+            <animate attributeName="cy" values="110;44;77" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>
+            <animate attributeName="opacity" values="1;1;0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <p class="section-tag">How It Works</p>
+    <h2 class="section-title">Your learning path</h2>
+    <div class="steps">
+      <div class="step s1">
+        <div class="step-num">1</div>
+        <h4>Pick a Topic</h4>
+        <p>Choose from bite-sized AI topics designed for every level.</p>
+      </div>
+      <div class="step s2">
+        <div class="step-num">2</div>
+        <h4>Read &amp; Watch</h4>
+        <p>Explore fun explanations, visuals, and short lessons.</p>
+      </div>
+      <div class="step s3">
+        <div class="step-num">3</div>
+        <h4>Test Yourself</h4>
+        <p>Take quizzes to lock in what you've learned.</p>
+      </div>
+      <div class="step s4">
+        <div class="step-num">4</div>
+        <h4>Level Up!</h4>
+        <p>Track your progress and tackle harder challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics" id="topics">
+  <div class="container">
+    <p class="section-tag">Curriculum</p>
+    <h2 class="section-title">What you'll learn</h2>
+    <p class="section-sub">From the very basics to cutting-edge ideas — we've got something for every curious mind.</p>
+    <div class="topics-grid">
+      <div class="topic-card tc1">
+        <div class="topic-icon ti1">🤖</div>
+        <h3>What Is AI?</h3>
+        <p>Discover what artificial intelligence means, how it started, and where it shows up in everyday life.</p>
+        <span class="topic-level lv1">Beginner</span>
+      </div>
+      <div class="topic-card tc2">
+        <div class="topic-icon ti2">🧠</div>
+        <h3>How Machines Learn</h3>
+        <p>Find out how computers learn from examples — just like you learned to ride a bike!</p>
+        <span class="topic-level lv1">Beginner</span>
+      </div>
+      <div class="topic-card tc3">
+        <div class="topic-icon ti3">🔗</div>
+        <h3>Neural Networks</h3>
+        <p>Explore how AI brains are inspired by your own brain — layers of neurons working together.</p>
+        <span class="topic-level lv2">Intermediate</span>
+      </div>
+      <div class="topic-card tc4">
+        <div class="topic-icon ti4">📸</div>
+        <h3>Computer Vision</h3>
+        <p>How does AI "see" photos and videos? Unpack face recognition, self-driving cars, and more.</p>
+        <span class="topic-level lv2">Intermediate</span>
+      </div>
+      <div class="topic-card tc5">
+        <div class="topic-icon ti5">💬</div>
+        <h3>Natural Language</h3>
+        <p>Chatbots, translators, and voice assistants — learn how AI understands and generates words.</p>
+        <span class="topic-level lv2">Intermediate</span>
+      </div>
+      <div class="topic-card tc6">
+        <div class="topic-icon ti6">⚖️</div>
+        <h3>AI Ethics &amp; Safety</h3>
+        <p>Is AI always fair? Learn about bias, privacy, and why responsible AI matters for the future.</p>
+        <span class="topic-level lv3">Advanced</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <p class="section-tag">Test Yourself</p>
+    <h2 class="section-title">Quick AI Quiz</h2>
+    <p class="section-sub">Try a few questions — no pressure, just fun!</p>
+    <div class="quiz-box">
+      <div class="quiz-progress" id="qprogress"></div>
+      <div class="quiz-q" id="qquestion"></div>
+      <div class="quiz-options" id="qoptions"></div>
+      <div class="quiz-feedback" id="qfeedback"></div>
+      <button class="quiz-next" id="qnext" onclick="nextQ()">Next Question →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="glossary" id="glossary">
+  <div class="container">
+    <p class="section-tag">Key Terms</p>
+    <h2 class="section-title">AI Glossary</h2>
+    <p class="section-sub">Confused by a term? Find plain-language definitions here.</p>
+    <div class="glossary-grid">
+      <div class="gloss-card"><div class="gloss-word">Algorithm</div><div class="gloss-def">A set of step-by-step instructions a computer follows to solve a problem — like a recipe.</div></div>
+      <div class="gloss-card"><div class="gloss-word">Training Data</div><div class="gloss-def">The examples an AI learns from. More data = a smarter model (usually!).</div></div>
+      <div class="gloss-card"><div class="gloss-word">Neural Network</div><div class="gloss-def">An AI system loosely inspired by the human brain, made up of connected layers of "neurons".</div></div>
+      <div class="gloss-card"><div class="gloss-word">Deep Learning</div><div class="gloss-def">A type of machine learning using very deep neural networks. It powers image recognition and voice assistants.</div></div>
+      <div class="gloss-card"><div class="gloss-word">Model</div><div class="gloss-def">A trained AI system. After learning from data, a model can make predictions or decisions.</div></div>
+      <div class="gloss-card"><div class="gloss-word">Bias</div><div class="gloss-def">When an AI makes unfair decisions because its training data had unfair patterns built in.</div></div>
+      <div class="gloss-card"><div class="gloss-word">Supervised Learning</div><div class="gloss-def">Training an AI by showing it labelled examples — like teaching with flashcards.</div></div>
+      <div class="gloss-card"><div class="gloss-word">Generative AI</div><div class="gloss-def">AI that creates new content — text, images, music — rather than just classifying things.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <p class="section-tag">Hands-On</p>
+    <h2 class="section-title">Chat with an AI</h2>
+    <p class="section-sub">Type any AI or machine learning question and get a real answer powered by Claude.</p>
+    <div class="demo-box">
+      <div class="demo-header">
+        <div class="demo-dot dd1"></div><div class="demo-dot dd2"></div><div class="demo-dot dd3"></div>
+        <span style="margin-left:8px;">AI Academy — Ask Anything</span>
+      </div>
+      <div class="demo-body">
+        <div id="chatlog">
+          <div class="demo-msg">
+            <div class="demo-avatar av-ai">🤖</div>
+            <div class="demo-bubble">Hi! I'm your AI tutor. Ask me anything about artificial intelligence or machine learning — I'll explain it in a way that's easy to understand!</div>
+          </div>
+        </div>
+        <div class="typing" id="typing"><span></span><span></span><span></span></div>
+        <div class="demo-input-row">
+          <input class="demo-input" id="chatinput" type="text" placeholder="e.g. What is a neural network?" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="demo-send" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO LESSONS -->
+<section class="learn-section" id="lessons">
+  <div class="container">
+    <p class="section-tag">Mini Lessons</p>
+    <h2 class="section-title">Featured lessons</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb vt1"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info">
+          <div class="video-tag">Beginner</div>
+          <div class="video-title">What is AI, really?</div>
+          <div class="video-meta">5 min read · 3 activities</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb vt2"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info">
+          <div class="video-tag">Intermediate</div>
+          <div class="video-title">Training your first model</div>
+          <div class="video-meta">8 min read · 2 activities</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb vt3"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info">
+          <div class="video-tag">Advanced</div>
+          <div class="video-title">How ChatGPT was built</div>
+          <div class="video-meta">10 min read · 4 activities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <p class="section-tag">Get Started</p>
+    <h2 class="section-title" style="max-width:520px;">Ready to unlock the future of AI?</h2>
+    <p>Join thousands of curious learners — no signup required. Just start exploring!</p>
+    <a href="#topics" class="btn-primary" style="font-size:1.05rem; padding: 1rem 2.5rem;">Start Learning Free</a>
+  </div>
+</section>
+
+<footer>
+  <strong>AI Academy</strong> — A free educational resource for curious minds everywhere. Built with ❤️ for the next generation of AI thinkers.
+</footer>
+
+<script>
+// QUIZ
+const questions = [
+  {
+    q: "What does 'AI' stand for?",
+    opts: ["Automated Internet","Artificial Intelligence","Advanced Integration","Actual Information"],
+    answer: 1,
+    explain: "Correct! AI stands for Artificial Intelligence — making machines smart enough to do tasks that normally need human thinking."
+  },
+  {
+    q: "Which of these is an example of AI in everyday life?",
+    opts: ["A light switch","A fridge magnet","A music recommendation app","A printed book"],
+    answer: 2,
+    explain: "Spot on! Apps like Spotify use AI to recommend songs based on what you've listened to before."
+  },
+  {
+    q: "What is 'training data' in machine learning?",
+    opts: ["Data from a gym","Examples an AI learns from","The speed of a computer","A type of robot"],
+    answer: 1,
+    explain: "Exactly right! Training data is the collection of examples used to teach an AI model — like showing it thousands of cat photos so it learns what a cat looks like."
+  },
+  {
+    q: "A neural network is inspired by which part of the human body?",
+    opts: ["The heart","The lungs","The brain","The hands"],
+    answer: 2,
+    explain: "Correct! Neural networks are loosely inspired by how neurons in your brain connect and communicate with each other."
+  },
+  {
+    q: "What does 'bias' mean in the context of AI?",
+    opts: ["When AI prefers blue backgrounds","When AI makes unfair decisions from skewed data","When AI runs too slowly","When AI needs more storage"],
+    answer: 1,
+    explain: "Right! AI bias happens when training data contains unfair patterns, causing the AI to make unfair or inaccurate predictions for some groups."
+  }
+];
+
+let qIdx = 0, score = 0;
+
+function renderProgress() {
+  const el = document.getElementById('qprogress');
+  el.innerHTML = questions.map((_, i) =>
+    `<div class="qp-dot ${i < qIdx ? 'done' : i === qIdx ? 'active' : ''}"></div>`
+  ).join('');
+}
+
+function renderQ() {
+  const q = questions[qIdx];
+  document.getElementById('qquestion').textContent = `Q${qIdx+1}: ${q.q}`;
+  const letters = ['A','B','C','D'];
+  document.getElementById('qoptions').innerHTML = q.opts.map((o, i) =>
+    `<div class="quiz-opt" onclick="pick(${i})" id="opt${i}">
+      <div class="opt-letter">${letters[i]}</div>${o}
+    </div>`
+  ).join('');
+  document.getElementById('qfeedback').className = 'quiz-feedback';
+  document.getElementById('qfeedback').textContent = '';
+  document.getElementById('qnext').className = 'quiz-next';
+  renderProgress();
+}
+
+function pick(i) {
+  const q = questions[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(el => el.onclick = null);
+  const fb = document.getElementById('qfeedback');
+  if (i === q.answer) {
+    document.getElementById('opt'+i).classList.add('correct');
+    fb.textContent = '✓ ' + q.explain;
+    fb.className = 'quiz-feedback ok show';
+    score++;
+  } else {
+    document.getElementById('opt'+i).classList.add('wrong');
+    document.getElementById('opt'+q.answer).classList.add('correct');
+    fb.textContent = '✗ Not quite. ' + q.explain;
+    fb.className = 'quiz-feedback bad show';
+  }
+  document.getElementById('qnext').className = qIdx < questions.length - 1 ? 'quiz-next show' : 'quiz-next';
+  if (qIdx === questions.length - 1) {
+    setTimeout(() => showResult(), 1200);
+  }
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx < questions.length) renderQ();
+}
+
+function showResult() {
+  document.getElementById('qquestion').textContent = `Quiz complete! You got ${score}/${questions.length} correct.`;
+  document.getElementById('qoptions').innerHTML = `<div style="text-align:center; padding:1rem 0;">
+    <div style="font-size:3rem; margin-bottom:0.75rem">${score===questions.length?'🏆':score>=3?'🎉':'💪'}</div>
+    <div style="font-size:1rem; color:rgba(255,255,255,0.8)">${score===questions.length?'Perfect score! You\'re an AI genius!':score>=3?'Great job — keep learning!':'Keep exploring and try again!'}</div>
+    <button onclick="restartQuiz()" style="margin-top:1.5rem; background:var(--accent3); color:#fff; border:none; border-radius:100px; padding:0.7rem 1.75rem; font-size:0.95rem; font-weight:600; cursor:pointer; font-family:DM Sans,sans-serif;">Play Again</button>
+  </div>`;
+  document.getElementById('qfeedback').className = 'quiz-feedback';
+  document.getElementById('qnext').className = 'quiz-next';
+  renderProgress();
+}
+
+function restartQuiz() { qIdx = 0; score = 0; renderQ(); }
+
+renderQ();
+
+// CHAT
+async function sendMsg() {
+  const input = document.getElementById('chatinput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const log = document.getElementById('chatlog');
+  log.innerHTML += `<div class="demo-msg" style="flex-direction:row-reverse">
+    <div class="demo-avatar av-user">🧑</div>
+    <div class="demo-bubble user-bubble">${msg}</div>
+  </div>`;
+
+  const typing = document.getElementById('typing');
+  typing.className = 'typing show';
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'You are a friendly AI tutor for a kids & teens educational website about AI and machine learning. Explain concepts clearly and engagingly for ages 11-17. Keep answers concise (2-4 sentences), fun, and encouraging. Use simple analogies. Avoid jargon unless you define it.',
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await res.json();
+    typing.className = 'typing';
+    const reply = data.content?.find(b => b.type === 'text')?.text || 'Hmm, I had trouble with that one. Try asking again!';
+    log.innerHTML += `<div class="demo-msg">
+      <div class="demo-avatar av-ai">🤖</div>
+      <div class="demo-bubble">${reply}</div>
+    </div>`;
+  } catch(e) {
+    typing.className = 'typing';
+    log.innerHTML += `<div class="demo-msg">
+      <div class="demo-avatar av-ai">🤖</div>
+      <div class="demo-bubble">Oops! Something went wrong connecting to the AI. Try again in a moment.</div>
+    </div>`;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+</script>
+</body>
+</html>
